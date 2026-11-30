@@ -5066,15 +5066,16 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 .s-hero__container {
     display: flex;
     flex-direction: row;
-    align-items: flex-start; /* Aligns both columns to start at the exact same top line */
+    align-items: center;
     justify-content: space-between;
-    gap: 5rem;
+    gap: 4rem;
     min-height: calc(100vh - 12rem);
-    padding: 14rem 1rem 6rem;
+    padding: clamp(14rem, 20vh, 25rem) 2rem 6rem; /* Automatically adjusts height on smaller laptop screens */
     position: relative;
     z-index: 2;
     max-width: 1400px;
     margin: 0 auto;
+    box-sizing: border-box;
 }
 
 /* LEFT: Name & Titles */
@@ -5089,7 +5090,7 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 .s-hero__main-text h1 {
     color: #ffffff;
     font-family: 'Cormorant Garamond', serif;
-    font-size: 6.8rem;
+    font-size: 5.6rem;
     font-weight: 400;
     line-height: 1;
     margin: 0 0 2rem 0;
@@ -5112,30 +5113,30 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 
 /* RIGHT: Academic Highlights Card */
 .s-hero__glance {
-    flex: 0 0 420px; /* Fixed elegant width on the right */
+    flex: 0 0 400px;
     width: 100%;
-    background-color: #16181d; /* Solid fallback */
-    padding: 2.4rem 2.6rem;
+    background-color: rgba(10, 10, 14, 0.62); 
+    padding: 2.4rem 2.8rem;
     color: #F5F2EA;
     margin: 0;
+    transform: translateY(-2rem);
 }
 
 @supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
     .s-hero__glance {
-        background-color: rgba(10, 10, 14, 0.62);
+        background-color: rgba(226, 226, 242, 0);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
     }
 }
 
 .glance-heading {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.16em;
     color: rgba(255, 255, 255, 0.85);
-    margin: 0 0 2rem 0;
-    padding-bottom: 0.8rem;
+    margin: 0 0 0rem 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
@@ -5143,7 +5144,6 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 .glance-grid-row {
     display: flex;
     flex-direction: column;
-    gap: 1.8rem;
 }
 
 .glance-group {
@@ -5155,7 +5155,6 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: #F3CA7E;
-    margin-bottom: 0.6rem;
     font-weight: 600;
 }
 
@@ -5163,7 +5162,6 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
     display: flex;
     align-items: baseline;
     gap: 0.8rem;
-    margin-bottom: 0.5rem;
 }
 
 .glance-stat:last-child {
@@ -5191,18 +5189,38 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
     margin: 0;
 }
 
-/* Responsive adjustment for tablets & phones */
-@media screen and (max-width: 900px) {
+/* ===================================================================
+ * Device Responsiveness
+ * =================================================================== */
+
+/* Laptop screens (prevents horizontal overflow from the transform) */
+@media screen and (max-width: 1280px) {
+    .s-hero__glance {
+        transform: translateY(-8rem) translateX(0); /* Removes the right push so it stays inside smaller laptop screens */
+    }
+}
+
+/* Tablet & Mobile devices */
+@media screen and (max-width: 1024px) {
     .s-hero__container {
-        flex-direction: column;
-        padding-top: 12rem;
+        flex-direction: column; /* Stacks text on top, card below */
+        padding-top: 14rem;
         gap: 4rem;
     }
-    .s-hero__main-text h1 {
-        font-size: 4.8rem;
+    .s-hero__main-text {
+        flex: 1 1 100%;
+        width: 100%;
     }
     .s-hero__glance {
         flex: 1 1 100%;
         width: 100%;
+        max-width: 500px;
+        transform: none; /* Resets offsets so it aligns cleanly in the stack */
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .s-hero__glance {
+        max-width: 100%;
     }
 }

@@ -5061,36 +5061,39 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 }
 
 /* ===================================================================
- * Hero Layout - Stacked Left Flow
+ * Hero Layout - Side-by-Side (Name Left, Glance Right)
  * =================================================================== */
 .s-hero__container {
     display: flex;
-    flex-direction: column; /* Stacks text on top, panel below */
-    align-items: flex-start; /* Aligns both to the exact same left margin */
-    justify-content: center;
+    flex-direction: row;
+    align-items: flex-start; /* Aligns both columns to start at the exact same top line */
+    justify-content: space-between;
+    gap: 5rem;
     min-height: calc(100vh - 12rem);
-    padding: 14rem 3rem 6rem;
+    padding: 14rem 1rem 6rem;
     position: relative;
     z-index: 2;
     max-width: 1400px;
     margin: 0 auto;
 }
 
-/* TOP: Name & Titles */
+/* LEFT: Name & Titles */
 .s-hero__main-text {
-    width: 100%;
-    max-width: 900px;
+    flex: 1 1 58%;
     text-align: left;
-    margin-bottom: 4rem; /* Spacing between intro text and the glance panel */
+    margin: 0;
+    padding: 0;
 }
 
+/* Zero top-margin on h1 so it aligns with the card's top edge */
 .s-hero__main-text h1 {
     color: #ffffff;
     font-family: 'Cormorant Garamond', serif;
     font-size: 6.8rem;
     font-weight: 400;
-    line-height: 1.1;
-    margin-bottom: 1.6rem;
+    line-height: 1;
+    margin: 0 0 2rem 0;
+    padding: 0;
 }
 
 .s-hero__content-about {
@@ -5104,17 +5107,17 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
     color: rgba(255, 255, 255, 0.9);
     margin: 0 !important;
     padding: 0 !important;
+    text-align: left;
 }
 
-/* Card container: tighter width and balanced padding */
+/* RIGHT: Academic Highlights Card */
 .s-hero__glance {
+    flex: 0 0 420px; /* Fixed elegant width on the right */
     width: 100%;
-    max-width: 1400px; /* Keeps the card compact so it doesn't cover the rainbow */
-    background-color: #16181d;
-    padding: 2.2rem 2.5rem;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: #16181d; /* Solid fallback */
+    padding: 2.4rem 2.6rem;
     color: #F5F2EA;
+    margin: 0;
 }
 
 @supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
@@ -5125,17 +5128,22 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
     }
 }
 
-.glance-heading{
-    font-size: 2.4rem;
-    font-weight: 600;
-    margin-bottom: 1.6rem;
+.glance-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0 0 2rem 0;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* 4 equal columns for the 4 categories */
+/* Vertical stack for the side card */
 .glance-grid-row {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr); /* 4 columns on 1 line */
-    gap: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
 }
 
 .glance-group {
@@ -5143,11 +5151,11 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 }
 
 .glance-label {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: #F3CA7E;
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.6rem;
     font-weight: 600;
 }
 
@@ -5164,35 +5172,37 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 
 .glance-stat__num {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 2.6rem;
+    font-size: 2.8rem;
     font-weight: 600;
     line-height: 1;
     color: #F5F2EA;
 }
 
 .glance-stat__desc {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
     line-height: 1.35;
     color: rgba(255, 255, 255, 0.88);
     margin: 0;
 }
 
 .glance-stat__sub {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
     color: rgba(255, 255, 255, 0.75);
     margin: 0;
 }
 
-/* Responsive adjustment: 2x2 grid on medium screens, stacked on small */
-@media screen and (max-width: 1024px) {
-    .glance-grid-row {
-        grid-template-columns: repeat(2, 1fr); /* Clean 2x2 grid */
-        gap: 2rem;
+/* Responsive adjustment for tablets & phones */
+@media screen and (max-width: 900px) {
+    .s-hero__container {
+        flex-direction: column;
+        padding-top: 12rem;
+        gap: 4rem;
     }
-}
-
-@media screen and (max-width: 600px) {
-    .glance-grid-row {
-        grid-template-columns: 1fr; /* 1 column on phone */
+    .s-hero__main-text h1 {
+        font-size: 4.8rem;
+    }
+    .s-hero__glance {
+        flex: 1 1 100%;
+        width: 100%;
     }
 }

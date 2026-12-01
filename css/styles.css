@@ -5134,7 +5134,7 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
     font-size: 1.6rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.2rem;
     color: rgba(255, 255, 255, 0.85);
     margin: 0 0 0rem 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
@@ -5153,7 +5153,7 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 .glance-label {
     font-size: 1.3rem;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.1rem;
     color: #F3CA7E;
     font-weight: 600;
     margin-bottom: -0.75rem;

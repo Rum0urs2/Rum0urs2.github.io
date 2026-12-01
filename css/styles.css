@@ -5171,9 +5171,9 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 }
 
 .glance-stat__num {
-    font-family: 'Figtree', sans-serif;
+    font-family: 'Trykker', sans-serif;
     font-size: 2rem;
-    font-weight: 600;
+    font-weight: 400;
     color: #F5F2EA;
 }
 

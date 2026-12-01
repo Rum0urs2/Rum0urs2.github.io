@@ -5131,10 +5131,10 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 }
 
 .glance-heading {
-    font-size: 1.35rem;
+    font-size: 1.6rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.1em;
     color: rgba(255, 255, 255, 0.85);
     margin: 0 0 0rem 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
@@ -5147,7 +5147,7 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 }
 
 .glance-group {
-    margin-bottom: 0;
+    margin-bottom: 1rem;
 }
 
 .glance-label {

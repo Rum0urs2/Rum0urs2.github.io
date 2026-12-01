@@ -5073,7 +5073,7 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
     padding: clamp(14rem, 20vh, 25rem) 2rem 6rem; /* Automatically adjusts height on smaller laptop screens */
     position: relative;
     z-index: 2;
-    max-width: 1400px;
+    max-width: 3000px;
     margin: 0 auto;
     box-sizing: border-box;
 }
@@ -5119,14 +5119,14 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
     padding: 2.4rem 2.8rem;
     color: #F5F2EA;
     margin: 0;
-    transform: translateY(-2rem);
+    transform: translateY(4rem) translateX(14rem);
 }
 
-@supports (backdrop-filter: blur(10px)) or (-webkit-backdrop-filter: blur(10px)) {
+@supports (backdrop-filter: blur(0px)) or (-webkit-backdrop-filter: blur(0px)) {
     .s-hero__glance {
         background-color: rgba(226, 226, 242, 0);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
     }
 }
 
@@ -5156,6 +5156,7 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
     letter-spacing: 0.1em;
     color: #F3CA7E;
     font-weight: 600;
+    margin-bottom: -0.75rem;
 }
 
 .glance-stat {

@@ -5172,7 +5172,7 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 
 .glance-stat__num {
     font-family: 'Trykker', sans-serif;
-    font-size: 2rem;
+    font-size: 1.6rem;
     font-weight: 500;
     color: #F5F2EA;
 }
@@ -5182,7 +5182,7 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
     line-height: 1.35;
     color: rgba(255, 255, 255, 0.88);
     margin: 0;
-    margin-top: 0.75rem;
+    margin-top: 0.5rem;
 }
 
 .glance-stat__sub {

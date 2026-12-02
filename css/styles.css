@@ -3565,7 +3565,7 @@ input::-moz-focus-inner {
 }
 
 .s-hero__bg {
-    background-image: url(../images/Untitled_design.png);
+    background-image: url(../images/Untitled_design_2.png);
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
@@ -5070,7 +5070,7 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
     justify-content: space-between;
     gap: 4rem;
     min-height: calc(100vh - 12rem);
-    padding: clamp(14rem, 20vh, 25rem) 2rem 6rem; /* Automatically adjusts height on smaller laptop screens */
+    padding: clamp(16rem, 20vh, 27rem) 2rem 6rem; /* Automatically adjusts height on smaller laptop screens */
     position: relative;
     z-index: 2;
     max-width: 3000px;
@@ -5119,7 +5119,7 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
     padding: 2.4rem 2.8rem;
     color: #F5F2EA;
     margin: 0;
-    transform: translateY(4rem) translateX(12rem);
+    transform: translateX(12rem);
 }
 
 @supports (backdrop-filter: blur(0px)) or (-webkit-backdrop-filter: blur(0px)) {
@@ -5182,6 +5182,7 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
     line-height: 1.35;
     color: rgba(255, 255, 255, 0.88);
     margin: 0;
+    margin-top: 0.75rem;
 }
 
 .glance-stat__sub {

@@ -5148,7 +5148,7 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 }
 
 .glance-group {
-    margin-bottom: 0rem;
+    margin-bottom: 0.5rem;
 }
 
 .glance-label {

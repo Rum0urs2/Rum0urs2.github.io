@@ -5070,7 +5070,7 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
     justify-content: space-between;
     gap: 4rem;
     min-height: calc(100vh - 12rem);
-    padding: clamp(16rem, 20vh, 27rem) 2rem 6rem; /* Automatically adjusts height on smaller laptop screens */
+    padding: clamp(18rem, 20vh, 29rem) 2rem 6rem; /* Automatically adjusts height on smaller laptop screens */
     position: relative;
     z-index: 2;
     max-width: 3000px;
@@ -5113,7 +5113,7 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 
 /* RIGHT: Academic Highlights Card */
 .s-hero__glance {
-    flex: 0 0 400px;
+    flex: 0 0 450px;
     width: 100%;
     background-color: rgba(10, 10, 14, 0.62); 
     padding: 2.4rem 2.8rem;
@@ -5137,7 +5137,8 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
     letter-spacing: 0.2rem;
     color: rgb(255, 255, 255);
     margin: 0 0 0rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    border-bottom: 1.5px solid rgba(255, 255, 255);
+    width: 82.5%;
 }
 
 /* Vertical stack for the side card */
@@ -5147,23 +5148,23 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 }
 
 .glance-group {
-    margin-bottom: 1rem;
+    margin-bottom: 0rem;
 }
 
 .glance-label {
-    font-size: 1.3rem;
+    font-size: 1.5rem;
     text-transform: uppercase;
-    letter-spacing: 0.1rem;
+    letter-spacing: 0.15rem;
     color: #F3CA7E;
     font-weight: 600;
-    margin-bottom: -0.75rem;
+    margin-bottom: -0.5rem;
 }
 
 .glance-stat {
     display: flex;
     align-items: baseline;
     gap: 0.8rem;
-    margin-bottom: -0.75rem;
+    margin-bottom: -0.25rem;
 }
 
 .glance-stat:last-child {
@@ -5172,9 +5173,10 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 
 .glance-stat__num {
     font-family: 'Trykker', sans-serif;
-    font-size: 1.6rem;
+    font-size: 1.5rem;
     font-weight: 500;
     color: #F5F2EA;
+    margin-top: -1.25rem;
 }
 
 .glance-stat__desc {
@@ -5182,7 +5184,8 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
     line-height: 1.35;
     color: rgba(255, 255, 255, 0.88);
     margin: 0;
-    margin-top: 0.5rem;
+    margin-top: -0.1rem;
+    letter-spacing: 0.1rem;
 }
 
 .glance-stat__sub {

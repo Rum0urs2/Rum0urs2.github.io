@@ -5201,7 +5201,7 @@ body:not([class*="page-"]) .s-header.sticky .s-header__menu-toggle span::after {
 /* Laptop screens (prevents horizontal overflow from the transform) */
 @media screen and (max-width: 1280px) {
     .s-hero__glance {
-        transform: translateY(-8rem) translateX(0); /* Removes the right push so it stays inside smaller laptop screens */
+        transform: none; /* Removes the right push so it stays inside smaller laptop screens */
     }
 }
 
